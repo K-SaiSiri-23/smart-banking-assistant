@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html><head><title>Smart Banking Assistant</title>
+<style>
+body{font-family:Arial;background:#eef2ff;margin:0}
+header{background:#1e3a8a;color:#fff;padding:20px;text-align:center}
+.box{background:#fff;width:450px;margin:25px auto;padding:25px;border-radius:15px}
+input,select,button{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc;box-sizing:border-box}
+button{background:#2563eb;color:#fff;border:none;cursor:pointer}
+.card{background:#2563eb;color:#fff;padding:20px;border-radius:12px}
+table{width:100%}td,th{border-bottom:1px solid #ddd;padding:10px;text-align:left}
+#dashboard{display:none}#chat{height:140px;overflow:auto;border:1px solid #ddd;padding:10px}
+.alert{padding:12px;border-radius:8px;background:#f0fdf4}
+.green{background:#16a34a}.red{background:#dc2626}.orange{background:#ea580c}.purple{background:#7c3aed}.black{background:#111}
+.bar{height:22px;border-radius:5px;color:#fff;padding:2px 8px;margin:6px 0}
+.dark{background:#111!important;color:#fff}.dark .box{background:#222;color:#fff}
+</style></head><body>
+<header><h1 id="title">Smart Banking Assistant</h1><p>with Fraud Detection and AI Chatbot</p></header>
+
+<div class="box" id="loginBox">
+<h2>Customer Login</h2>
+<input id="user" placeholder="Username"><input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button><p>Demo: demo / 1234</p>
+</div>
+
+<div class="box" id="dashboard">
+<button class="black" onclick="document.body.classList.toggle('dark')">🌙 Dark Mode ON/OFF</button>
+<button class="purple" onclick="changeLang()">🌐 Telugu / English</button>
+<h2 id="welcome">Welcome, Demo User</h2>
+<div class="card"><p id="balText">Available Balance</p><h1 id="bal">₹25,450</h1><p>Account: XXXX1234</p></div>
+
+<h3>Credit Score</h3>
+<h1 style="color:green">750 - Good ✅</h1>
+<div class="bar" style="background:green;width:75%">750 / 1000</div>
+<p>AI: Pay bills on time to reach 800.</p>
+
+<h3>Savings Goal 🎯</h3>
+<p>Goal: New Phone ₹10,000</p>
+<div class="bar" style="background:#ea580c;width:60%">Saved ₹6,000 (60%)</div>
+<input id="saveAmt" type="number" placeholder="Add Savings Amount">
+<button class="orange" onclick="addSaving()">Add to Savings</button><p id="saveMsg"></p>
+
+<h3>Recent Transactions</h3>
+<table id="tx"><tr><th>Transaction</th><th>Amount</th></tr>
+<tr><td>Salary Credit</td><td>+ ₹30,000</td></tr><tr><td>ATM Withdraw</td><td>- ₹2,000</td></tr>
+<tr><td>UPI Payment</td><td>- ₹450</td></tr><tr><td>Food Order</td><td>- ₹850</td></tr></table>
+<p class="alert" id="fraudBox">Fraud Alert: No fraud detected.</p>
+
+<h3>Fraud Detection Demo</h3>
+<button class="green" onclick="checkFraud(500)">Normal ₹500</button>
+<button class="red" onclick="checkFraud(20000)">Suspicious ₹20,000</button>
+
+<h3>Money Transfer with OTP 🔐</h3>
+<input id="toName" placeholder="Receiver Name"><input id="amount" type="number" placeholder="Amount">
+<button class="orange" onclick="sendOTP()">Send OTP</button>
+<p id="otpMsg"></p>
+<input id="otpInput" placeholder="Enter OTP">
+<button class="green" onclick="transfer()">Verify OTP & Transfer</button>
+<p id="msgBox"></p>
+
+<h3>Expense Chart (AI)</h3>
+<p>ATM ₹2,000</p><div class="bar" style="background:#2563eb;width:90%">₹2,000</div>
+<p>Food ₹850</p><div class="bar" style="background:#ea580c;width:45%">₹850</div>
+<p>UPI ₹450</p><div class="bar" style="background:#16a34a;width:25%">₹450</div>
+
+<button class="purple" onclick="downloadStatement()">Download Statement</button>
+
+<h3>Loan Calculator</h3>
+<input id="loanAmt" type="number" placeholder="Loan Amount"><input id="loanYear" type="number" placeholder="Years">
+<button class="purple" onclick="calcLoan()">Calculate EMI</button><p id="loanMsg"></p>
+
+<h3>Bill Payment</h3>
+<select id="billType"><option>Electricity Bill</option><option>Mobile Recharge</option></select>
+<input id="billAmt" type="number" placeholder="Bill Amount">
+<button class="green" onclick="payBill()">Pay Bill</button><p id="billMsg"></p>
+
+<h3>AI Chatbot + Voice 🎤</h3>
+<div id="chat"></div>
+<input id="msg" placeholder="Ask: balance, loan, fraud, expense">
+<button onclick="send()">Send</button>
+<button class="red" onclick="voice()">🎤 Speak Now</button>
+<button class="red" onclick="location.reload()">Logout</button>
+</div>
+
+<script>
+let balance=25450,myOTP="",saved=6000,telugu=false;
+function login(){if(user.value=="demo"&&pass.value=="1234"){loginBox.style.display="none";dashboard.style.display="block"}else alert("Wrong login")}
+function changeLang(){telugu=!telugu;welcome.innerText=telugu?"స్వాగతం, Demo User":"Welcome, Demo User";balText.innerText=telugu?"మీ బ్యాలెన్స్":"Available Balance";title.innerText=telugu?"స్మార్ట్ బ్యాంకింగ్ అసిస్టెంట్":"Smart Banking Assistant"}
+function addSaving(){saved+=Number(saveAmt.value);saveMsg.innerText="✅ Saved total ₹"+saved+" / ₹10,000"}
+function checkFraud(a){fraudBox.innerHTML=a>10000?"🚨 FRAUD ALERT: ₹"+a+" blocked":"✅ Safe ₹"+a}
+function sendOTP(){myOTP="123456";otpMsg.innerHTML="📩 Your OTP is: <b>123456</b> (Demo OTP)"}
+function transfer(){if(otpInput.value!=myOTP){msgBox.innerText="❌ Wrong OTP";return}let a=Number(amount.value);if(a>10000){checkFraud(a);return}balance-=a;bal.innerText="₹"+balance;tx.innerHTML+="<tr><td>Transfer to "+toName.value+"</td><td>- ₹"+a+"</td></tr>";msgBox.innerText="✅ OTP Verified. ₹"+a+" sent"}
+function calcLoan(){let p=Number(loanAmt.value),y=Number(loanYear.value);loanMsg.innerText="Monthly EMI: ₹"+Math.round((p+p*0.10*y)/(y*12))}
+function payBill(){let a=Number(billAmt.value);balance-=a;bal.innerText="₹"+balance;billMsg.innerText="✅ Bill paid ₹"+a}
+function downloadStatement(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["Balance ₹"+balance],{type:"text/plain"}));a.download="Bank_Statement.txt";a.click()}
+function send(){let q=msg.value.toLowerCase(),ans="Try balance, loan, fraud, expense";if(q.includes("balance"))ans="Balance is ₹"+balance;if(q.includes("loan"))ans="Loan up to ₹2,00,000";if(q.includes("fraud"))ans="AI blocks above ₹10,000";if(q.includes("expense"))ans="ATM ₹2,000 Food ₹850";chat.innerHTML+="<p><b>You:</b> "+msg.value+"</p><p><b>Assistant:</b> "+ans+"</p>";msg.value=""}
+function voice(){let r=new (window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang="en-IN";r.onresult=e=>{msg.value=e.results[0][0].transcript;send()};r.start();alert("Speak now: what is my balance")}
+</script></body></html>
